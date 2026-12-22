@@ -41,7 +41,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         image?.isTemplate = !icon.isRed
         button.image = image
         button.toolTip = icon.label
-        button.appearsDisabled = icon == .checking
+        button.appearsDisabled = icon == .checking || icon == .notSetUp
     }
 
     // MARK: NSMenuDelegate

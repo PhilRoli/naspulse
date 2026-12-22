@@ -44,6 +44,7 @@ final class PreferencesWindowController: NSObject, NSTextFieldDelegate {
 
     private func rebuild() {
         window.contentView?.subviews.forEach { $0.removeFromSuperview() }
+        hostField.placeholderString = "nas.local or IP address"
         hostField.stringValue = config.host
         userField.stringValue = config.user
         let shares = NSStackView(views: config.shares.map(shareRow))

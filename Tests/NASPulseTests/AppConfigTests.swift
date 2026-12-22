@@ -4,8 +4,9 @@ import XCTest
 final class AppConfigTests: XCTestCase {
     func testDefaults() {
         let config = AppConfig()
-        XCTAssertEqual(config.host, "192.0.2.10")
-        XCTAssertEqual(config.shares, ["media", "nasuser"])
+        XCTAssertFalse(config.isConfigured)
+        XCTAssertEqual(config.user, NSUserName())
+        XCTAssertNil(config.url(share: "a"))
         XCTAssertTrue(config.autoMount)
         XCTAssertFalse(config.notificationsEnabled)
     }
@@ -37,11 +38,14 @@ final class AppConfigTests: XCTestCase {
         config.host = "bad host"
         config.shares = ["a", "timemachine", "A", "b"]
         config.normalize()
-        XCTAssertEqual(config.host, AppConfig.defaultHost)
+        XCTAssertEqual(config.host, "")
         XCTAssertEqual(config.shares, ["a", "b"])
     }
 
     func testURLIsEscaped() {
-        XCTAssertEqual(AppConfig().url(share: "My Files")?.absoluteString, "smb://nasuser@192.0.2.10/My%20Files")
+        var config = AppConfig()
+        config.host = "192.0.2.10"
+        config.user = "nasuser"
+        XCTAssertEqual(config.url(share: "My Files")?.absoluteString, "smb://nasuser@192.0.2.10/My%20Files")
     }
 }

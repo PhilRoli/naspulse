@@ -2,14 +2,14 @@ import Foundation
 import MenuBarKit
 
 struct AppConfig: Codable, Equatable, DefaultInitializable {
-    static let defaultHost = "192.0.2.10"
-    static let defaultUser = "nasuser"
-
-    var host = AppConfig.defaultHost
-    var user = AppConfig.defaultUser
-    var shares = ["media", "nasuser"]
+    /// Empty until the user enters an address.
+    var host = ""
+    var user = NSUserName()
+    var shares: [String] = []
     var autoMount = true
     var notificationsEnabled = false
+
+    var isConfigured: Bool { !host.isEmpty && !shares.isEmpty }
 
     /// Trimmed share name, or nil when it can't be managed. Time Machine's share belongs to backupd.
     static func parseShare(_ text: String) -> String? {
@@ -40,14 +40,15 @@ struct AppConfig: Codable, Equatable, DefaultInitializable {
 
     /// Repairs unusable values, so a hand-edited config can never make the app manage the Time Machine share.
     mutating func normalize() {
-        host = Self.parseHost(host) ?? Self.defaultHost
-        user = Self.parseUser(user) ?? Self.defaultUser
+        host = Self.parseHost(host) ?? ""
+        user = Self.parseUser(user) ?? NSUserName()
         let names = shares.compactMap(Self.parseShare)
         shares = []
         for name in names where !contains(share: name) { shares.append(name) }
     }
 
     func url(share: String) -> URL? {
+        guard !host.isEmpty else { return nil }
         var parts = URLComponents()
         parts.scheme = "smb"
         parts.user = user

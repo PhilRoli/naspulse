@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         networkObserver = NetworkChangeObserver { [weak coordinator] in coordinator?.environmentChanged() }
         coordinator.refresh()
         coordinator.start()
+        if !config.isConfigured { showPreferences() }
     }
 
     private func connect(_ coordinator: MountCoordinator) {

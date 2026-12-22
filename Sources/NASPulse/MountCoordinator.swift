@@ -84,6 +84,7 @@ final class MountCoordinator {
     }
 
     func runCycle() async {
+        guard config.isConfigured else { return refresh() }
         let current = generation
         let reachable = await probe.isReachable(host: config.host)
         guard !Task.isCancelled, current == generation else { return }
@@ -218,6 +219,7 @@ final class MountCoordinator {
     func refresh() {
         let entries = table.entries()
         records = records.filter { config.shares.contains($0.key) }
+        state.isConfigured = config.isConfigured
         state.shares = config.shares.map { name in
             let mount = MountMatcher.mount(of: name, host: config.host, in: entries)
             update(name) { settle(&$0, isMounted: mount != nil) }

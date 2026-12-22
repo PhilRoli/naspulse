@@ -8,6 +8,12 @@ macOS menubar app that shows whether your NAS shares are mounted and brings them
 - Never unmounts anything on its own, and never touches Time Machine's mount.
 - Preferences: NAS address, user, shares, optional notifications, launch at login.
 
+## Install
+```sh
+brew install --cask PhilRoli/tap/naspulse
+```
+On first launch, enter your NAS address, user and share names in Preferences.
+
 Passwords stay in the macOS Keychain. Mount a share once with its password saved; after that NASPulse mounts it silently.
 macOS asks once whether NASPulse may find devices on the local network. Without that permission the NAS always shows as unreachable.
 

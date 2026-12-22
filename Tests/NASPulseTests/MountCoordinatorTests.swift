@@ -48,6 +48,8 @@ final class MountCoordinatorTests: XCTestCase {
 
     private func make(_ shares: [String] = ["a"], autoMount: Bool = true) -> MountCoordinator {
         var config = AppConfig()
+        config.host = host
+        config.user = "nasuser"
         config.shares = shares
         config.autoMount = autoMount
         return MountCoordinator(config: config, mounter: nas, table: nas, probe: nas, now: { [nas] in nas.time })
@@ -57,6 +59,14 @@ final class MountCoordinatorTests: XCTestCase {
         nas.time += seconds
         await coordinator.runCycle()
         await coordinator.waitForOperations()
+    }
+
+    func testNothingHappensBeforeSetup() async {
+        let coordinator = make([])
+        await cycle(coordinator)
+        XCTAssertFalse(coordinator.state.isConfigured)
+        XCTAssertEqual(StatusIcon(coordinator.state), .notSetUp)
+        XCTAssertTrue(nas.mountCalls.isEmpty)
     }
 
     func testMissingSharesAreMountedSilently() async {

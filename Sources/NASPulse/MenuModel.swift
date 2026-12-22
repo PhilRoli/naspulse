@@ -14,9 +14,13 @@ enum ShareAction: Equatable {
 }
 
 enum StatusIcon: Equatable {
-    case checking, allMounted, notMounted, unreachable
+    case notSetUp, checking, allMounted, notMounted, unreachable
 
     init(_ state: NASState) {
+        guard state.isConfigured else {
+            self = .notSetUp
+            return
+        }
         switch state.reachability {
         case .unknown: self = .checking
         case .unreachable: self = .unreachable
@@ -31,6 +35,7 @@ enum StatusIcon: Equatable {
 
     var label: String {
         switch self {
+        case .notSetUp: "NAS not set up"
         case .checking: "Checking NAS"
         case .allMounted: "NAS mounted"
         case .notMounted: "NAS not fully mounted"
@@ -41,7 +46,8 @@ enum StatusIcon: Equatable {
 
 enum MenuModel {
     static func header(_ state: NASState) -> String {
-        switch state.reachability {
+        guard state.isConfigured else { return "Add your NAS and shares in Preferences" }
+        return switch state.reachability {
         case .unknown: "Checking NAS…"
         case .reachable: "NAS reachable"
         case .unreachable: "NAS unreachable"

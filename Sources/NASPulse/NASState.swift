@@ -26,6 +26,7 @@ struct ShareState: Equatable {
 
 struct NASState: Equatable {
     enum Reachability { case unknown, reachable, unreachable }
+    var isConfigured = true
     var reachability: Reachability = .unknown
     var shares: [ShareState] = []
 }
