@@ -3,7 +3,7 @@ import XCTest
 
 private let host = "192.0.2.10"
 
-/// Plays NAS, mount table and clock.
+/// Plays NAS, mount table and clock. Its async calls run on the main actor, so parallel mounts cannot race.
 private final class FakeNAS: Mounting, MountTableReading, ReachabilityProbing {
     var reachable = true
     var time = Date(timeIntervalSince1970: 0)
@@ -23,9 +23,9 @@ private final class FakeNAS: Mounting, MountTableReading, ReachabilityProbing {
         }
     }
 
-    func isReachable(host: String) async -> Bool { reachable }
+    @MainActor func isReachable(host: String) async -> Bool { reachable }
 
-    func mount(_ url: URL, allowUI: Bool) async -> MountResult {
+    @MainActor func mount(_ url: URL, allowUI: Bool) async -> MountResult {
         let share = url.lastPathComponent
         mountCalls.append((share, allowUI))
         if delay > 0 { try? await Task.sleep(nanoseconds: delay) }
@@ -34,7 +34,7 @@ private final class FakeNAS: Mounting, MountTableReading, ReachabilityProbing {
         return result
     }
 
-    func unmount(path: String, force: Bool) async -> UnmountResult {
+    @MainActor func unmount(path: String, force: Bool) async -> UnmountResult {
         unmountCalls.append((path, force))
         let result = force ? .unmounted : unmountResult
         if result == .unmounted { mountedShares.remove((path as NSString).lastPathComponent) }
