@@ -12,6 +12,12 @@ final class MenuModelTests: XCTestCase {
         XCTAssertEqual(StatusIcon(NASState(reachability: .unreachable, shares: [mounted])), .unreachable)
     }
 
+    func testUnreachableIsARedDriveNotADot() {
+        XCTAssertTrue(StatusIcon.unreachable.symbol.hasPrefix("externaldrive"))
+        XCTAssertTrue(StatusIcon.unreachable.isRed)
+        XCTAssertFalse(StatusIcon.notMounted.isRed)
+    }
+
     func testDetail() {
         XCTAssertTrue(MenuModel.detail(mounted, .reachable).hasSuffix("GB free"))
         XCTAssertEqual(MenuModel.detail(mounted, .unreachable), "mounted, not responding")

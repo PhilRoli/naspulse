@@ -24,6 +24,11 @@ enum StatusIcon: Equatable {
         }
     }
 
+    /// Always a drive: InternetCheck already uses a red dot for "offline".
+    var symbol: String { self == .notMounted ? "externaldrive.badge.xmark" : "externaldrive.fill" }
+
+    var isRed: Bool { self == .unreachable }
+
     var label: String {
         switch self {
         case .checking: "Checking NAS"

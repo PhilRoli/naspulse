@@ -2,7 +2,7 @@
 
 macOS menubar app that shows whether your NAS shares are mounted and brings them back automatically.
 
-- Drive icon when all shares are mounted, drive with a cross when one is missing, red dot when the NAS is unreachable.
+- Drive icon when all shares are mounted, drive with a cross when one is missing, red drive when the NAS is unreachable.
 - Remounts missing shares at launch, after sleep, on network changes and every 30 seconds.
 - Dropdown: free space per share, open, mount and unmount. A share you unmount here stays unmounted until you mount it again or restart the app.
 - Never unmounts anything on its own, and never touches Time Machine's mount.

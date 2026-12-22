@@ -34,16 +34,11 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     private func renderIcon() {
         guard let button = statusItem.button else { return }
         let icon = StatusIcon(state)
-        let symbol = switch icon {
-        case .checking, .allMounted: "externaldrive.fill"
-        case .notMounted: "externaldrive.badge.xmark"
-        case .unreachable: "circle.fill"
-        }
-        var image = NSImage(systemSymbolName: symbol, accessibilityDescription: icon.label)
-        if icon == .unreachable {
+        var image = NSImage(systemSymbolName: icon.symbol, accessibilityDescription: icon.label)
+        if icon.isRed {
             image = image?.withSymbolConfiguration(.init(paletteColors: [.systemRed]))
         }
-        image?.isTemplate = icon != .unreachable
+        image?.isTemplate = !icon.isRed
         button.image = image
         button.toolTip = icon.label
         button.appearsDisabled = icon == .checking
