@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "menubar-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/PhilRoli/menubar-kit",
+      "state" : {
+        "revision" : "17bafaeaab4a1ace15ea9055e11d0036a7fcc3b7",
+        "version" : "1.4.0"
+      }
+    }
+  ],
+  "version" : 2
+}
